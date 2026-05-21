@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria: Mystical Tarot Creator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background overlay with soft ambient glow -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <h1>Aetheria</h1>
+                <span class="subtitle">타로 카드 메이커</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-tab="creator"><i class="fa-solid fa-pen-fancy"></i> 카드 제작기</button>
+                <button class="nav-btn" data-tab="gallery"><i class="fa-solid fa-images"></i> 나의 갤러리</button>
+                <button class="nav-btn" data-tab="reading"><i class="fa-solid fa-yin-yang"></i> 사주 & 타로 융합 카운셀링</button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="tab-content">
+            <!-- TAB 1: CARD CREATOR -->
+            <section id="tab-creator" class="tab-pane active">
+                <div class="creator-layout">
+                    <!-- Left: Control Panel -->
+                    <div class="control-panel glass-panel">
+                        <h2><i class="fa-solid fa-sliders"></i> 카드 커스터마이징</h2>
+                        
+                        <div class="scrollable-controls">
+                            <!-- Section: Basic Info -->
+                            <div class="control-group">
+                                <h3>기본 정보</h3>
+                                <div class="input-row">
+                                    <label for="card-num">카드 번호</label>
+                                    <select id="card-num">
+                                        <option value="0">0 (The Fool)</option>
+                                        <option value="I">I (The Magician)</option>
+                                        <option value="II">II (The High Priestess)</option>
+                                        <option value="III">III (The Empress)</option>
+                                        <option value="IV">IV (The Emperor)</option>
+                                        <option value="V">V (The Hierophant)</option>
+                                        <option value="VI">VI (The Lovers)</option>
+                                        <option value="VII">VII (The Chariot)</option>
+                                        <option value="VIII">VIII (Strength)</option>
+                                        <option value="IX">IX (The Hermit)</option>
+                                        <option value="X">X (Wheel of Fortune)</option>
+                                        <option value="XI">XI (Justice)</option>
+                                        <option value="XII">XII (The Hanged Man)</option>
+                                        <option value="XIII">XIII (Death)</option>
+                                        <option value="XIV">XIV (Temperance)</option>
+                                        <option value="XV">XV (The Devil)</option>
+                                        <option value="XVI">XVI (The Tower)</option>
+                                        <option value="XVII">XVII (The Star)</option>
+                                        <option value="XVIII">XVIII (The Moon)</option>
+                                        <option value="XIX">XIX (The Sun)</option>
+                                        <option value="XX">XX (Judgement)</option>
+                                        <option value="XXI">XXI (The World)</option>
+                                        <option value="CUSTOM">직접 입력</option>
+                                    </select>
+                                </div>
+                                <div id="custom-num-wrapper" class="input-row hidden">
+                                    <label for="custom-num">커스텀 번호</label>
+                                    <input type="text" id="custom-num" placeholder="예: XXII, Alpha..." maxlength="10">
+                                </div>
+                                <div class="input-row">
+                                    <label for="card-title">카드 이름</label>
+                                    <input type="text" id="card-title" placeholder="예: 운명의 열쇠, 태양" value="태양 (The Sun)">
+                                </div>
+                                <div class="input-row">
+                                    <label for="card-type">아카나 유형</label>
+                                    <select id="card-type">
+                                        <option value="Major Arcana">메이저 아카나 (Major Arcana)</option>
+                                        <option value="Minor Arcana">마이너 아카나 (Minor Arcana)</option>
+                                        <option value="Oracle Card">오라클 카드 (Oracle Card)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Section: Visual Themes -->
+                            <div class="control-group">
+                                <h3>비주얼 디자인</h3>
+                                <div class="input-row">
+                                    <label>테두리 스타일</label>
+                                    <div class="theme-grid">
+                                        <button class="theme-select-btn active" data-border="border-gold-filigree">
+                                            <span class="color-preview gold-gold"></span>골드 필리그리
+                                        </button>
+                                        <button class="theme-select-btn" data-border="border-silver-stars">
+                                            <span class="color-preview silver-stars"></span>실버 스텔라
+                                        </button>
+                                        <button class="theme-select-btn" data-border="border-mystic-ivy">
+                                            <span class="color-preview mystic-ivy"></span>미스틱 아이비
+                                        </button>
+                                        <button class="theme-select-btn" data-border="border-minimal-celestial">
+                                            <span class="color-preview minimal-cel"></span>미니멀 오라클
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="input-row">
+                                    <label>카드 내부 테마</label>
+                                    <div class="theme-grid">
+                                        <button class="theme-select-btn active" data-theme="theme-midnight-violet">
+                                            <span class="color-preview bg-violet"></span>미드나잇 바이올렛
+                                        </button>
+                                        <button class="theme-select-btn" data-theme="theme-emerald-night">
+                                            <span class="color-preview bg-emerald"></span>에메랄드 나이트
+                                        </button>
+                                        <button class="theme-select-btn" data-theme="theme-crimson-dawn">
+                                            <span class="color-preview bg-crimson"></span>크림슨 던
+                                        </button>
+                                        <button class="theme-select-btn" data-theme="theme-cosmic-blue">
+                                            <span class="color-preview bg-cosmic"></span>코스믹 블루
+                                        </button>
+                                        <button class="theme-select-btn" data-theme="theme-soft-peach">
+                                            <span class="color-preview bg-peach"></span>소프트 피치
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="input-row">
+                                    <label>일러스트 아트워크</label>
+                                    <div class="illust-selector">
+                                        <div class="illust-option active" data-illust="assets/illustration_sun.png">
+                                            <img src="assets/illustration_sun.png" alt="태양">
+                                            <span>태양</span>
+                                        </div>
+                                        <div class="illust-option" data-illust="assets/illustration_moon.png">
+                                            <img src="assets/illustration_moon.png" alt="달">
+                                            <span>달</span>
+                                        </div>
+                                        <div class="illust-option" data-illust="assets/illustration_star.png">
+                                            <img src="assets/illustration_star.png" alt="별">
+                                            <span>별</span>
+                                        </div>
+                                        <div class="illust-option" data-illust="assets/illustration_eye.png">
+                                            <img src="assets/illustration_eye.png" alt="눈">
+                                            <span>신비의 눈</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-row" style="margin-top: 15px;">
+                                    <label for="custom-illust-file"><i class="fa-solid fa-upload"></i> 커스텀 이미지 업로드</label>
+                                    <div class="custom-file-wrapper" style="position: relative; display: flex; align-items: center; gap: 12px; margin-top: 5px; width: 100%;">
+                                        <input type="file" id="custom-illust-file" accept="image/*" style="position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;">
+                                        <label for="custom-illust-file" class="secondary-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; border-radius: 4px; background: rgba(226, 192, 116, 0.1); border-color: rgba(226, 192, 116, 0.3); color: var(--color-gold-light); margin: 0;">
+                                            <i class="fa-solid fa-image"></i> 파일 선택
+                                        </label>
+                                        <span id="file-name-display" style="font-size: 0.75rem; color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px;">선택된 파일 없음</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section: Card Meanings -->
+                            <div class="control-group">
+                                <h3>해석 및 키워드</h3>
+                                <div class="input-row">
+                                    <label for="meaning-upright">정방향 (Upright)</label>
+                                    <input type="text" id="meaning-upright" placeholder="예: 성공, 활력, 행복" value="성공, 활력, 기쁨, 명확성">
+                                </div>
+                                <div class="input-row">
+                                    <label for="meaning-reversed">역방향 (Reversed)</label>
+                                    <input type="text" id="meaning-reversed" placeholder="예: 우울, 지연, 열정 부족" value="지연, 일시적 그림자, 에너지 과잉">
+                                </div>
+                                <div class="input-row">
+                                    <label for="card-desc">상세 해설</label>
+                                    <textarea id="card-desc" rows="3" placeholder="카드의 영적 메시지와 깊은 상징성을 적어주세요.">태양 카드는 강력한 생명력과 긍정적인 힘의 극치를 상징합니다. 구름 뒤에서 쏟아지는 찬란한 빛은 모든 어둠과 오해를 몰아내고 진실과 성공을 드러냅니다. 당신의 삶에 찬란한 광채가 비출 것입니다.</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Creator Actions -->
+                        <div class="panel-actions" style="display: flex; flex-direction: column; gap: 10px;">
+                            <button id="save-card-btn" class="primary-btn" style="width: 100%;"><i class="fa-solid fa-floppy-disk"></i> 갤러리에 저장</button>
+                            <div class="download-group" style="display: flex; gap: 8px; width: 100%;">
+                                <button id="download-card-btn" class="secondary-btn" style="flex: 2; margin: 0; padding: 12px 16px;"><i class="fa-solid fa-download"></i> 이미지 다운로드</button>
+                                <select id="download-scale" class="secondary-btn" style="flex: 1; margin: 0; padding: 0 8px; background: rgba(0, 0, 0, 0.4); border-color: rgba(226, 192, 116, 0.25); text-align: center; font-size: 0.8rem; height: auto;">
+                                    <option value="1">1x 배율</option>
+                                    <option value="2" selected>2x 고해상도</option>
+                                    <option value="3">3x 초고해상도</option>
+                                    <option value="4">4x 극강 해상도</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Card Preview -->
+                    <div class="preview-area">
+                        <div class="preview-header">
+                            <span><i class="fa-regular fa-lightbulb"></i> 카드를 마우스로 움직이거나 클릭해 보세요!</span>
+                            <button id="flip-card-btn" class="icon-btn-text"><i class="fa-solid fa-rotate-left"></i> 카드 회전</button>
+                        </div>
+
+                        <!-- 3D Card Wrapper -->
+                        <div class="card-perspective">
+                            <div class="card-3d" id="preview-card-element">
+                                <!-- FRONT SIDE -->
+                                <div class="card-face card-front border-gold-filigree theme-midnight-violet">
+                                    <!-- Inner Gold Foil Border -->
+                                    <div class="border-decor-layer"></div>
+                                    
+                                    <!-- Card Content Container -->
+                                    <div class="card-content">
+                                        <div class="card-top-header">
+                                            <span class="card-number-text">XIX</span>
+                                        </div>
+                                        
+                                        <div class="card-art-container">
+                                            <img id="card-art-preview" src="assets/illustration_sun.png" alt="태양 일러스트">
+                                            <div class="foil-glare"></div>
+                                        </div>
+                                        
+                                        <div class="card-info-footer">
+                                            <h3 class="card-title-text">태양 (The Sun)</h3>
+                                            <span class="card-type-text">Major Arcana</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BACK SIDE -->
+                                <div class="card-face card-back">
+                                    <div class="back-border-decor"></div>
+                                    <div class="back-design">
+                                        <div class="back-center-mandala">
+                                            <i class="fa-solid fa-compass logo-icon-back"></i>
+                                        </div>
+                                        <div class="back-stars-decor"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active card details preview -->
+                        <div class="keywords-preview-box glass-panel">
+                            <div class="keyword-row">
+                                <span class="badge badge-upright"><i class="fa-solid fa-arrow-up"></i> 정방향</span>
+                                <span id="preview-upright-val">성공, 활력, 기쁨, 명확성</span>
+                            </div>
+                            <div class="keyword-row">
+                                <span class="badge badge-reversed"><i class="fa-solid fa-arrow-down"></i> 역방향</span>
+                                <span id="preview-reversed-val">지연, 일시적 그림자, 에너지 과잉</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MY GALLERY -->
+            <section id="tab-gallery" class="tab-pane">
+                <div class="gallery-header-section">
+                    <h2>나의 타로 카드 갤러리</h2>
+                    <p>당신만의 영혼과 해설이 깃든 타로 카드 컬렉션입니다. 클릭하여 세부 해석을 볼 수 있습니다.</p>
+                </div>
+                
+                <div id="gallery-grid" class="gallery-grid">
+                    <!-- Cards will be dynamically injected here via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="gallery-empty" class="empty-state glass-panel hidden">
+                    <i class="fa-solid fa-hourglass-empty empty-icon"></i>
+                    <h3>저장된 카드가 없습니다.</h3>
+                    <p>카드 제작기에서 첫 번째 카드를 만들고 갤러리에 소장해 보세요!</p>
+                    <button class="primary-btn redirect-to-creator-btn"><i class="fa-solid fa-plus"></i> 카드 만들러 가기</button>
+                </div>
+            </section>
+
+            <!-- TAB 3: TAROT READING -->
+            <section id="tab-reading" class="tab-pane">
+                <div class="reading-header-section">
+                    <h2>신비로운 별자리 타로 카운셀링</h2>
+                    <p>당신의 별자리 기운과 함께 타로 마스터 오라클의 영적인 4~6장 심화 카드 질문/답변 상담에 참여하세요.</p>
+                </div>
+
+                <!-- Reading configuration and Zodiac Sign display -->
+                <div class="reading-settings-row" style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px; justify-content: center; width: 100%; flex-wrap: wrap;">
+                    <div class="input-row-inline" style="display: flex; align-items: center; gap: 10px; margin: 0;">
+                        <label for="reading-card-count" style="color: var(--color-gold-light); font-weight: 600; font-size: 0.9rem;">스프레드 카드 수 선택:</label>
+                        <select id="reading-card-count" style="padding: 8px 16px; background: rgba(0,0,0,0.6); border: 1px solid rgba(226,192,116,0.3); color: #fff; border-radius: 4px; font-size: 0.85rem; cursor: pointer; outline: none;">
+                            <option value="4" selected>4장 (과거, 현재, 미래, 서양 자르 조언)</option>
+                            <option value="5">5장 (현재, 장애물, 과거 영향, 미래 발전, 서양 자르 조언)</option>
+                            <option value="6">6장 (본인, 주변 영향, 무의식 갈망, 대안, 미래 흐름, 서양 자르 조언)</option>
+                        </select>
+                    </div>
+                    <div class="zodiac-info-badge-wrapper" id="zodiac-info-badge" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(226,192,116,0.12); border: 1px solid rgba(226,192,116,0.3); border-radius: 4px; padding: 6px 14px; font-size: 0.85rem; color: var(--color-gold-light);">
+                        <i class="fa-solid fa-star-and-crescent"></i> <span id="zodiac-name-display">사주 정보에 기초한 별자리</span>
+                    </div>
+                </div>
+
+                <div class="reading-layout">
+                    <!-- Tarot Board (Velvet Spread Table) -->
+                    <div class="velvet-table">
+                        <div class="ambient-candle candle-left"></div>
+                        <div class="ambient-candle candle-right"></div>
+                        
+                        <!-- Spread Positions (Dynamically rendered in app.js based on card count selection) -->
+                        <div class="spread-slots" id="reading-spread-slots">
+                            <!-- JS will generate slots here -->
+                        </div>
+
+                        <!-- Card Deck & Actions -->
+                        <div class="deck-area">
+                            <div class="card-deck" id="interactive-deck">
+                                <div class="deck-card deck-card-3"></div>
+                                <div class="deck-card deck-card-2"></div>
+                                <div class="deck-card deck-card-1">
+                                    <div class="deck-card-back"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="deck-controls">
+                                <button id="shuffle-draw-btn" class="primary-btn gold-pulse" style="white-space: nowrap;"><i class="fa-solid fa-shuffle"></i> 덱 셔플하고 리딩 시작</button>
+                                <button id="reset-reading-btn" class="secondary-btn hidden" style="white-space: nowrap;"><i class="fa-solid fa-arrow-rotate-right"></i> 다시 리딩하기</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Interpretations panel -->
+                    <div class="interpretation-side-panel glass-panel hidden" id="interpretation-results">
+                        <h3><i class="fa-solid fa-scroll"></i> 타로 스프레드 해석</h3>
+                        <div class="scrollable-interpretations" id="reading-interpretations-list">
+                            <!-- JS will generate interpretation items here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Interactive Counseling Box -->
+                <div id="deep-counseling-section" class="glass-panel hidden" style="margin-top: 30px; padding: 24px; border-color: rgba(226,192,116,0.3); background: rgba(15, 10, 25, 0.9); width: 100%; border-radius: 8px;">
+                    <h3 style="color: var(--color-gold-light); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(226, 192, 116, 0.2); padding-bottom: 12px; margin-top: 0; font-family: 'Cinzel', serif;">
+                        <i class="fa-solid fa-comments-dollar" style="color: var(--color-gold-light);"></i> 타로 마스터 오라클과의 심화 상담 문답
+                    </h3>
+                    
+                    <div class="counseling-layout-wrapper" style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 15px;">
+                        <!-- Left Column: Astro-Zar Chart Panel -->
+                        <div class="astro-zar-panel" style="flex: 1; min-width: 300px; padding: 20px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(226, 192, 116, 0.15); border-radius: 6px; display: flex; flex-direction: column; gap: 15px;">
+                            <h4 style="color: var(--color-gold); font-family: 'Cinzel', serif; font-size: 1.05rem; border-bottom: 1px solid rgba(226, 192, 116, 0.2); padding-bottom: 8px; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-compass-drafting"></i> 서양 점성술 자르(Zar/Decan) 차트
+                            </h4>
+                            <div id="astro-zar-details" style="font-size: 0.85rem; line-height: 1.5; display: flex; flex-direction: column; gap: 12px; color: var(--color-text-light);">
+                                <!-- Rendered dynamically by JS -->
+                                <p style="color: var(--color-text-muted); text-align: center; padding: 20px 0;">생년월일을 로드하고 리딩을 시작하면 점성술 자르 차트가 이곳에 나타납니다.</p>
+                            </div>
+                            <div style="border-top: 1px solid rgba(226, 192, 116, 0.1); padding-top: 12px;">
+                                <h5 style="color: var(--color-gold-light); margin: 0 0 8px 0; font-size: 0.85rem; font-family: 'Cinzel', serif;"><i class="fa-solid fa-circle-nodes"></i> 황도 12궁 (전별자리 현황)</h5>
+                                <div id="all-zodiacs-grid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; text-align: center; font-size: 1.1rem; padding: 5px;">
+                                    <!-- 12 Zodiac icons dynamically highlights user birth sign and Aquarius -->
+                                </div>
+                            </div>
+                            <div id="aquarius-connection-box" style="background: rgba(128, 203, 196, 0.05); border: 1px solid rgba(128, 203, 196, 0.2); padding: 12px; border-radius: 4px; font-size: 0.78rem; line-height: 1.4; color: #b2dfdb;">
+                                <!-- Aquarius link info -->
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Interactive Chat Box -->
+                        <div class="counseling-chat-panel" style="flex: 1.6; min-width: 320px; display: flex; flex-direction: column;">
+                            <div id="counseling-chat-box" style="max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; padding-right: 8px; font-size: 0.9rem; flex-grow: 1; border: 1px solid rgba(255,255,255,0.05); padding: 10px; border-radius: 4px; background: rgba(0,0,0,0.15);">
+                                <div class="chat-message assistant" style="background: rgba(226,192,116,0.08); border-left: 4px solid var(--color-gold-light); padding: 12px 16px; border-radius: 4px; line-height: 1.6; color: #ebdfff;">
+                                    <strong>타로 마스터 오라클:</strong><br>
+                                    당신의 별자리 <span class="counseling-zodiac-text" style="color: #fff; font-weight: bold; text-shadow: 0 0 4px rgba(226,192,116,0.5);">-</span>의 기운과 셔플된 아카나의 점괘를 정밀하게 분석하여 첫 스프레드를 내렸습니다. 
+                                    이 카드의 조합을 보며 현재 느끼는 마음의 갈등이나 상황, 특별히 궁금하신 부분을 저에게 구체적으로 답변해 주십시오. 당신의 대답에 기초하여 추가 오라클 계시를 드리고 필요한 추가 카드를 지시하겠습니다.
+                                </div>
+                            </div>
+                            
+                            <div id="counseling-input-area" style="display: flex; gap: 12px; align-items: stretch;">
+                                <textarea id="counseling-user-input" placeholder="타로 리딩에 대한 당신의 대답, 현재의 고민이나 상황을 자세히 작성해 주세요..." style="flex: 1; padding: 12px; background: rgba(0,0,0,0.6); border: 1px solid rgba(226, 192, 116, 0.25); color: #fff; border-radius: 4px; resize: none; font-size: 0.88rem; height: 64px; outline: none; line-height: 1.4; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--color-gold)'" onblur="this.style.borderColor='rgba(226, 192, 116, 0.25)'"></textarea>
+                                <button id="send-counseling-btn" class="primary-btn" style="padding: 0 24px; font-size: 0.95rem; white-space: nowrap;"><i class="fa-solid fa-paper-plane"></i> 대답 전송</button>
+                            </div>
+
+                            <!-- Action Triggered by counseling: Draw Extra Cards -->
+                            <div id="counseling-extra-draw-zone" class="hidden" style="margin-top: 20px; padding: 20px; background: rgba(226,192,116,0.06); border: 1px dashed rgba(226, 192, 116, 0.35); border-radius: 6px; text-align: center; animation: fadeIn 0.4s ease;">
+                                <p id="counseling-extra-draw-instruction" style="color: var(--color-gold-light); font-size: 0.9rem; font-weight: 500; margin-bottom: 14px; line-height: 1.5;"></p>
+                                <button id="counseling-draw-btn" class="primary-btn gold-pulse" style="display: inline-flex; align-items: center; gap: 8px;"><i class="fa-solid fa-wand-sparkles"></i> 심화 조언 카드 드로우</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: SAJU & TAROT FORTUNE -->
+            <section id="tab-saju" class="tab-pane">
+                <div class="reading-header-section">
+                    <h2>사주 & 타로 평생 운명 리딩</h2>
+                    <p>당신의 태어난 생년월일시와 음양오행의 균형을 분석하고, 7가지 인생의 문에 배치된 타로 카드 점사를 풀이합니다.</p>
+                </div>
+
+                <div class="saju-layout">
+                    <!-- Left Panel: Birth Input Form -->
+                    <div class="control-panel glass-panel">
+                        <h2><i class="fa-solid fa-yin-yang"></i> 사주 정보 입력</h2>
+                        <div class="scrollable-controls">
+                            <!-- Gender & Calendar -->
+                            <div class="control-group">
+                                <h3>기본 설정</h3>
+                                <div class="theme-grid">
+                                    <div class="input-row">
+                                        <label for="saju-gender">성별</label>
+                                        <select id="saju-gender">
+                                            <option value="남성">남성 (Male)</option>
+                                            <option value="여성">여성 (Female)</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-row">
+                                        <label for="saju-calendar">력법</label>
+                                        <select id="saju-calendar">
+                                            <option value="양력">양력 (Solar)</option>
+                                            <option value="음력">음력 (Lunar)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Birth Date -->
+                            <div class="control-group">
+                                <h3>생년월일</h3>
+                                <div class="input-row">
+                                    <label for="saju-year">출생년도</label>
+                                    <select id="saju-year">
+                                        <option value="1940">1940년</option>
+                                        <option value="1941">1941년</option>
+                                        <option value="1942">1942년</option>
+                                        <option value="1943">1943년</option>
+                                        <option value="1944">1944년</option>
+                                        <option value="1945">1945년</option>
+                                        <option value="1946">1946년</option>
+                                        <option value="1947">1947년</option>
+                                        <option value="1948">1948년</option>
+                                        <option value="1949">1949년</option>
+                                        <option value="1950">1950년</option>
+                                        <option value="1951">1951년</option>
+                                        <option value="1952">1952년</option>
+                                        <option value="1953">1953년</option>
+                                        <option value="1954">1954년</option>
+                                        <option value="1955">1955년</option>
+                                        <option value="1956">1956년</option>
+                                        <option value="1957">1957년</option>
+                                        <option value="1958">1958년</option>
+                                        <option value="1959">1959년</option>
+                                        <option value="1960">1960년</option>
+                                        <option value="1961">1961년</option>
+                                        <option value="1962">1962년</option>
+                                        <option value="1963">1963년</option>
+                                        <option value="1964">1964년</option>
+                                        <option value="1965">1965년</option>
+                                        <option value="1966">1966년</option>
+                                        <option value="1967">1967년</option>
+                                        <option value="1968">1968년</option>
+                                        <option value="1969">1969년</option>
+                                        <option value="1970">1970년</option>
+                                        <option value="1971">1971년</option>
+                                        <option value="1972">1972년</option>
+                                        <option value="1973">1973년</option>
+                                        <option value="1974">1974년</option>
+                                        <option value="1975">1975년</option>
+                                        <option value="1976">1976년</option>
+                                        <option value="1977">1977년</option>
+                                        <option value="1978">1978년</option>
+                                        <option value="1979">1979년</option>
+                                        <option value="1980">1980년</option>
+                                        <option value="1981">1981년</option>
+                                        <option value="1982">1982년</option>
+                                        <option value="1983">1983년</option>
+                                        <option value="1984">1984년</option>
+                                        <option value="1985">1985년</option>
+                                        <option value="1986">1986년</option>
+                                        <option value="1987">1987년</option>
+                                        <option value="1988">1988년</option>
+                                        <option value="1989">1989년</option>
+                                        <option value="1990">1990년</option>
+                                        <option value="1991">1991년</option>
+                                        <option value="1992">1992년</option>
+                                        <option value="1993">1993년</option>
+                                        <option value="1994">1994년</option>
+                                        <option value="1995" selected>1995년</option>
+                                        <option value="1996">1996년</option>
+                                        <option value="1997">1997년</option>
+                                        <option value="1998">1998년</option>
+                                        <option value="1999">1999년</option>
+                                        <option value="2000">2000년</option>
+                                        <option value="2001">2001년</option>
+                                        <option value="2002">2002년</option>
+                                        <option value="2003">2003년</option>
+                                        <option value="2004">2004년</option>
+                                        <option value="2005">2005년</option>
+                                        <option value="2006">2006년</option>
+                                        <option value="2007">2007년</option>
+                                        <option value="2008">2008년</option>
+                                        <option value="2009">2009년</option>
+                                        <option value="2010">2010년</option>
+                                        <option value="2011">2011년</option>
+                                        <option value="2012">2012년</option>
+                                        <option value="2013">2013년</option>
+                                        <option value="2014">2014년</option>
+                                        <option value="2015">2015년</option>
+                                        <option value="2016">2016년</option>
+                                        <option value="2017">2017년</option>
+                                        <option value="2018">2018년</option>
+                                        <option value="2019">2019년</option>
+                                        <option value="2020">2020년</option>
+                                        <option value="2021">2021년</option>
+                                        <option value="2022">2022년</option>
+                                        <option value="2023">2023년</option>
+                                        <option value="2024">2024년</option>
+                                        <option value="2025">2025년</option>
+                                        <option value="2026">2026년</option>
+                                    </select>
+                                </div>
+                                <div class="theme-grid">
+                                    <div class="input-row">
+                                        <label for="saju-month">출생월</label>
+                                        <select id="saju-month">
+                                            <option value="1">1월</option>
+                                            <option value="2">2월</option>
+                                            <option value="3">3월</option>
+                                            <option value="4">4월</option>
+                                            <option value="5" selected>5월</option>
+                                            <option value="6">6월</option>
+                                            <option value="7">7월</option>
+                                            <option value="8">8월</option>
+                                            <option value="9">9월</option>
+                                            <option value="10">10월</option>
+                                            <option value="11">11월</option>
+                                            <option value="12">12월</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-row">
+                                        <label for="saju-day">출생일</label>
+                                        <select id="saju-day">
+                                            <option value="1">1일</option>
+                                            <option value="2">2일</option>
+                                            <option value="3">3일</option>
+                                            <option value="4">4일</option>
+                                            <option value="5">5일</option>
+                                            <option value="6">6일</option>
+                                            <option value="7">7일</option>
+                                            <option value="8">8일</option>
+                                            <option value="9">9일</option>
+                                            <option value="10">10일</option>
+                                            <option value="11">11일</option>
+                                            <option value="12">12일</option>
+                                            <option value="13">13일</option>
+                                            <option value="14">14일</option>
+                                            <option value="15" selected>15일</option>
+                                            <option value="16">16일</option>
+                                            <option value="17">17일</option>
+                                            <option value="18">18일</option>
+                                            <option value="19">19일</option>
+                                            <option value="20">20일</option>
+                                            <option value="21">21일</option>
+                                            <option value="22">22일</option>
+                                            <option value="23">23일</option>
+                                            <option value="24">24일</option>
+                                            <option value="25">25일</option>
+                                            <option value="26">26일</option>
+                                            <option value="27">27일</option>
+                                            <option value="28">28일</option>
+                                            <option value="29">29일</option>
+                                            <option value="30">30일</option>
+                                            <option value="31">31일</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Birth Time -->
+                            <div class="control-group">
+                                <h3>출생 시간</h3>
+                                <div class="input-row">
+                                    <label for="saju-time">태어난 시간 (시지)</label>
+                                    <select id="saju-time">
+                                        <option value="자시">자시 (23:30 ~ 01:29)</option>
+                                        <option value="축시">축시 (01:30 ~ 03:29)</option>
+                                        <option value="인시">인시 (03:30 ~ 05:29)</option>
+                                        <option value="묘시">묘시 (05:30 ~ 07:29)</option>
+                                        <option value="진시">진시 (07:30 ~ 09:29)</option>
+                                        <option value="사시">사시 (09:30 ~ 11:29)</option>
+                                        <option value="오시" selected>오시 (11:30 ~ 13:29)</option>
+                                        <option value="미시">미시 (13:30 ~ 15:29)</option>
+                                        <option value="신시">신시 (15:30 ~ 17:29)</option>
+                                        <option value="유시">유시 (17:30 ~ 19:29)</option>
+                                        <option value="술시">술시 (19:30 ~ 21:29)</option>
+                                        <option value="해시">해시 (21:30 ~ 23:29)</option>
+                                        <option value="모름">시간 모름</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Additional Characteristics -->
+                            <div class="control-group">
+                                <h3>성향 및 신체 특징</h3>
+                                <div class="theme-grid">
+                                    <div class="input-row">
+                                        <label for="saju-mbti">MBTI 성향</label>
+                                        <select id="saju-mbti">
+                                            <option value="ISTJ">ISTJ</option>
+                                            <option value="ISFJ">ISFJ</option>
+                                            <option value="INFJ">INFJ</option>
+                                            <option value="INTJ">INTJ</option>
+                                            <option value="ISTP">ISTP</option>
+                                            <option value="ISFP">ISFP</option>
+                                            <option value="INFP">INFP</option>
+                                            <option value="INTP">INTP</option>
+                                            <option value="ESTP">ESTP</option>
+                                            <option value="ESFP">ESFP</option>
+                                            <option value="ENFP" selected>ENFP</option>
+                                            <option value="ENTP">ENTP</option>
+                                            <option value="ESTJ">ESTJ</option>
+                                            <option value="ESFJ">ESFJ</option>
+                                            <option value="ENFJ">ENFJ</option>
+                                            <option value="ENTJ">ENTJ</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-row">
+                                        <label for="saju-blood">혈액형</label>
+                                        <select id="saju-blood">
+                                            <option value="A" selected>A형</option>
+                                            <option value="B">B형</option>
+                                            <option value="O">O형</option>
+                                            <option value="AB">AB형</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="theme-grid margin-top-xs" style="margin-top: 10px;">
+                                    <div class="input-row">
+                                        <label for="saju-hand">손금/수형(手形)</label>
+                                        <select id="saju-hand">
+                                            <option value="원형" selected>원형 (부드러운 손)</option>
+                                            <option value="방형">방형 (네모난 실천적 손)</option>
+                                            <option value="첨형">첨형 (예술적인 뾰족한 손)</option>
+                                            <option value="사선형">사선형 (활동적인 사각 손)</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-row">
+                                        <label for="saju-face">관상(觀相) 특징</label>
+                                        <select id="saju-face">
+                                            <option value="이마" selected>이마 (초년운/명예)</option>
+                                            <option value="눈">눈 (정신/눈빛)</option>
+                                            <option value="코">코 (재물/자존심)</option>
+                                            <option value="입">입 (말년운/애정)</option>
+                                            <option value="턱">턱 (의지/대인관계)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-actions">
+                            <button id="saju-submit-btn" class="primary-btn gold-pulse"><i class="fa-solid fa-yin-yang"></i> 평생 운명 분석하기</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Saju Results -->
+                    <div class="saju-results-panel glass-panel hidden" id="saju-results-container">
+                        <div class="saju-results-header">
+                            <h2><i class="fa-solid fa-sparkles"></i> 당신의 운명 분석 결과</h2>
+                            <p id="saju-user-summary">1995년 5월 15일 오시 태생 남성의 운명 흐름</p>
+                        </div>
+
+                        <!-- Five Elements Balance Analysis -->
+                        <div class="five-elements-section">
+                            <h3><i class="fa-solid fa-chart-pie"></i> 오행(五行) 기운 분석</h3>
+                            <div class="five-elements-graph">
+                                <div class="element-bar bar-wood" style="--val: 20%;" data-name="木 (목)"><span class="element-label">목 20%</span></div>
+                                <div class="element-bar bar-fire" style="--val: 35%;" data-name="火 (화)"><span class="element-label">화 35%</span></div>
+                                <div class="element-bar bar-earth" style="--val: 15%;" data-name="土 (토)"><span class="element-label">토 15%</span></div>
+                                <div class="element-bar bar-metal" style="--val: 10%;" data-name="金 (금)"><span class="element-label">금 10%</span></div>
+                                <div class="element-bar bar-water" style="--val: 20%;" data-name="水 (수)"><span class="element-label">수 20%</span></div>
+                            </div>
+                            <p id="saju-element-interpretation" class="element-desc-text">...</p>
+                        </div>
+
+                        <!-- 주역(I-Ching) 본명 괘상 분석 -->
+                        <div class="iching-section five-elements-section" style="margin-top: 20px;">
+                            <h3><i class="fa-solid fa-bars"></i> 주역(周易) 본명 괘상 분석</h3>
+                            <div class="iching-display-layout">
+                                <div id="saju-iching-hexagram" class="iching-hexagram-bars">
+                                    <!-- 6 lines of hexagram will be rendered here dynamically -->
+                                    <div class="iching-bar yang"></div>
+                                    <div class="iching-bar yin"></div>
+                                    <div class="iching-bar yang"></div>
+                                    <div class="iching-bar yang"></div>
+                                    <div class="iching-bar yin"></div>
+                                    <div class="iching-bar yin"></div>
+                                </div>
+                                <div class="iching-details-box" style="margin-top: 15px;">
+                                    <h4 id="saju-iching-title" style="font-family: var(--font-heading); color: var(--color-gold); font-size: 1.1rem; margin-bottom: 8px;">대기 중...</h4>
+                                    <p id="saju-iching-desc" class="element-desc-text" style="border-left-color: var(--color-silver);">생년월일시와 성향 데이터를 기반으로 주역 본명괘를 산출합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7대 운세 리딩 그리드 -->
+                        <div class="fate-pillars-section">
+                            <h3><i class="fa-solid fa-shield-halved"></i> 인생의 7가지 문 (7대 운세)</h3>
+                            <div class="fate-pillars-grid">
+                                <!-- 1. 연애운 -->
+                                <div class="fate-pillar-card" id="pillar-love">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>연애운 (Love)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 2. 경제운 -->
+                                <div class="fate-pillar-card" id="pillar-economy">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>경제운 (Economy)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 3. 가족관계 -->
+                                <div class="fate-pillar-card" id="pillar-family">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>가족관계 (Family)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 4. 재물운 -->
+                                <div class="fate-pillar-card" id="pillar-wealth">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>재물운 (Wealth)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 5. 노력운 -->
+                                <div class="fate-pillar-card" id="pillar-effort">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>노력운 (Effort)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 6. 결혼관 -->
+                                <div class="fate-pillar-card" id="pillar-marriage">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>결혼관 (Marriage)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 7. 사주관계 -->
+                                <div class="fate-pillar-card" id="pillar-relation">
+                                    <div class="pillar-card-inner">
+                                        <div class="pillar-mini-card">
+                                            <div class="mini-card-back"></div>
+                                        </div>
+                                        <div class="pillar-info">
+                                            <h4>사주관계 (Saju Relation)</h4>
+                                            <div class="pillar-card-title">-</div>
+                                            <p class="pillar-desc">분석을 완료하면 카드가 펼쳐집니다.</p>
+                                            <blockquote class="saju-classic-quote hidden" style="margin-top: 10px; padding: 8px 12px; border-left: 2px solid var(--color-gold); background: rgba(0,0,0,0.2); border-radius: 4px; font-style: italic;">
+                                                <div class="quote-hanja" style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 500;"></div>
+                                                <div class="quote-hangul" style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;"></div>
+                                            </blockquote>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Synthesis Report Section -->
+                        <div class="saju-synthesis-section five-elements-section" style="margin-top: 20px;">
+                            <h3><i class="fa-solid fa-scroll"></i> 동서양 융합 평생 운명 총평</h3>
+                            <div class="saju-synthesis-box" style="margin-top: 15px;">
+                                <div id="saju-synthesis-report" class="element-desc-text" style="border-left-color: var(--color-gold); font-size: 0.95rem; line-height: 1.8;">
+                                    분석을 진행하면 사주와 성향, 신체적 특징이 결합된 종합 총평 보고서가 여기에 작성됩니다.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Panel: Saju Empty State -->
+                    <div class="saju-empty-state glass-panel" id="saju-empty-container">
+                        <i class="fa-solid fa-yin-yang empty-icon"></i>
+                        <h3>생년월일시를 입력해 주세요.</h3>
+                        <p>동양 사주학의 음양오행과 서양 타로 오라클의 신비가 융합된 당신만의 7대 운명 분석서가 이곳에 열립니다.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- DETAIL CARD MODAL -->
+    <div id="card-detail-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel animate-scale-up">
+            <button class="modal-close-btn" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-layout">
+                <div class="modal-card-display">
+                    <!-- Card view inside modal -->
+                    <div class="modal-card-wrapper" id="modal-card-container">
+                        <!-- Dynamic card elements will be cloned here -->
+                    </div>
+                    <button id="modal-flip-btn" class="secondary-btn margin-top-sm"><i class="fa-solid fa-rotate"></i> 카드 뒤집기</button>
+                </div>
+                <div class="modal-card-details">
+                    <span id="modal-card-type" class="card-type-badge">Major Arcana</span>
+                    <h2 id="modal-card-title">카드 이름</h2>
+                    
+                    <div class="modal-meanings">
+                        <div class="modal-meaning-block upright-block">
+                            <h5><i class="fa-solid fa-circle-arrow-up"></i> 정방향 의미</h5>
+                            <p id="modal-meaning-upright">-</p>
+                        </div>
+                        <div class="modal-meaning-block reversed-block">
+                            <h5><i class="fa-solid fa-circle-arrow-down"></i> 역방향 의미</h5>
+                            <p id="modal-meaning-reversed">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-desc-block">
+                        <h5><i class="fa-solid fa-quote-left"></i> 상세 해석</h5>
+                        <p id="modal-card-desc">-</p>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button id="modal-download-btn" class="primary-btn"><i class="fa-solid fa-download"></i> 카드 이미지 다운로드</button>
+                        <button id="modal-delete-btn" class="danger-btn"><i class="fa-solid fa-trash-can"></i> 카드 영구 삭제</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound toggler -->
+    <div class="sound-toggle-btn" id="sound-toggle" title="음소거 켜기/끄기">
+        <i class="fa-solid fa-volume-high"></i>
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
